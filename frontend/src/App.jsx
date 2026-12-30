@@ -31,9 +31,7 @@ function App() {
   const [health, setHealth] = useState({ model: 'XGBoost', mae: 0, drift_detected: false });
   const [globalImportances, setGlobalImportances] = useState([]);
   const [loading, setLoading] = useState(false);
-  const API_URL =
-  import.meta.env.VITE_API_URL ||
-  "http://localhost:8000";
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
   
   useEffect(() => {
 fetch(`${API_URL}/model-health`)
