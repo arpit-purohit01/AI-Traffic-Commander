@@ -46,7 +46,7 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI()
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
-app.add_middleware(CORSMiddleware, allow_origins=[ "https://ai-traffic-commander.vercel.app/",
+app.add_middleware(CORSMiddleware, allow_origins=["https://ai-traffic-commander.vercel.app",
     "http://localhost:5173"], allow_methods=["*"], allow_credentials=True, allow_headers=["*"])
 
 
@@ -93,6 +93,7 @@ try:
     explainer = shap.TreeExplainer(model_cat)
 except Exception as e:
     print("Artifact error:", e)
+    raise
 
 class EventInput(BaseModel):
     event_cause: str
